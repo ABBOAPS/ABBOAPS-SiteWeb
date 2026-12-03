@@ -569,6 +569,12 @@ body {
   .home-support__code > span { font-size: 4.7rem; }
 }
 
+@media (min-width: 768px) and (max-width: 950px) {
+  .topbar-desktop-center .clay-nav { padding-inline: 1rem; }
+  .topbar-desktop-nav { gap: 1.15rem; font-size: 0.66rem; letter-spacing: .1em; }
+  .topbar-socials { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -641,6 +647,8 @@ body {
 .home-project-card:hover .home-project-card__image img { transform: scale(1.04); }
 .home-project-card__body { display: flex; min-height: 20rem; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
 .home-project-card__logo { width: auto; max-width: 12rem; height: 3.25rem; margin-bottom: 1.25rem; object-fit: contain; object-position: left center; }
+.home-project-card__logo-frame { display: flex; width: min(13rem, 100%); height: 4.5rem; align-items: center; justify-content: flex-start; margin-bottom: 1.15rem; }
+.home-project-card__logo-frame .home-project-card__logo { width: 100%; height: 100%; max-width: 100%; margin: 0; object-fit: contain; object-position: left center; }
 .home-project-card__body h3 { margin: 0; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 0.95; letter-spacing: -0.065em; }
 .home-project-card__meta { display: block; margin-top: 0.55rem; color: var(--home-accent); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.3; text-transform: uppercase; }
 .home-project-card__meta span { padding-inline: 0.25rem; }
@@ -1041,10 +1049,10 @@ body {
 }
 
 .home-project-card--abbiamo {
-  --project-paper: #fff0e2;
-  --project-ink: #651d18;
-  --project-accent: #b52228;
-  --project-media: #e63033;
+  --project-paper: #4a1c0d;
+  --project-ink: #fffaf0;
+  --project-accent: #ffc169;
+  --project-media: #e65100;
 }
 
 .home-project-card--microduck-italia {
@@ -1094,6 +1102,48 @@ body {
 
 .home-project-card--microduck-italia .home-project-card__body {
   border-top: 0.35rem solid #d01d2a;
+}
+
+/* Stable desktop geometry: the navigation stays centered even when the side controls change width. */
+.topbar-desktop-center {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.topbar-desktop-nav { white-space: nowrap; }
+
+.project-menu__item--disabled {
+  cursor: default;
+  opacity: .58;
+}
+
+.project-menu__item { --menu-hover-bg: #f4ead9; --menu-hover-ink: var(--home-accent); }
+.project-menu__item:hover,
+.project-menu__item:focus-visible { background: var(--menu-hover-bg); color: var(--menu-hover-ink); }
+.project-menu__item--digital-heroes { --menu-hover-bg: #f0e7f7; --menu-hover-ink: #7b43a2; }
+.project-menu__item--abbo-community,
+.project-menu__item--abbiamo { --menu-hover-bg: #f4ead9; --menu-hover-ink: var(--home-accent); }
+.project-menu__item--microduck-italia { --menu-hover-bg: #eef4ed; --menu-hover-ink: #d01d2a; }
+
+.home-project-card__body h3 { color: var(--project-ink); }
+.home-project-card__body p { max-width: 31rem; }
+.home-project-card__link[aria-disabled="true"] { cursor: default; }
+.home-project-card--digital-heroes .home-project-card__logo-frame,
+.home-project-card--abbo-community .home-project-card__logo-frame { width: 5.5rem; height: 5.5rem; }
+.home-project-card--abbiamo .home-project-card__logo-frame { width: 11rem; height: 5.5rem; }
+.home-project-card--microduck-italia .home-project-card__logo-frame { width: 6rem; height: 5.5rem; }
+.home-project-card--abbiamo .home-project-card__logo { filter: brightness(0) invert(1); }
+
+.home-support__links { align-items: center; flex-wrap: wrap; gap: .9rem 1.25rem; }
+.home-support__links .home-text-link { min-height: 3.25rem; align-items: center; }
+
+@media (max-width: 767px) {
+  .topbar-desktop-center { top: 1rem; }
+  .home-project-card__logo-frame { width: min(12rem, 100%); height: 4rem; }
+  .home-support__links { align-items: stretch; }
+  .home-support__links .home-text-link { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

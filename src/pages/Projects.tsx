@@ -18,7 +18,7 @@ const socialLinks = [
   { label: "Discord", href: siteConfig.socials.discord, icon: MessageCircle },
 ];
 
-const projects = (projectData as Project[]).filter((project) => project.id !== "hero-air" && project.url);
+const projects = (projectData as Project[]).filter((project) => project.id !== "hero-air");
 
 function publicAsset(path: string): string {
   if (/^(https?:)?\/\//.test(path)) return path;
@@ -28,6 +28,7 @@ function publicAsset(path: string): string {
 
 function ProjectLink({ project, children, className, ariaLabel }: { project: Project; children: ReactNode; className?: string; ariaLabel?: string }) {
   const props = { "aria-label": ariaLabel, className: className ?? "projects-card-link" };
+  if (!project.url) return <div {...props} aria-disabled="true">{children}</div>;
   if (project.url?.startsWith("/")) return <Link {...props} to={project.url}>{children}</Link>;
   return <a {...props} href={project.url} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
@@ -43,11 +44,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="projects-card-copy">
         <div className="projects-card-heading">
             <h2>{project.title}</h2>
-            <p className="projects-card-meta">{project.category} <span aria-hidden="true">·</span> {project.status}</p>
         </div>
         {project.description && <p className="projects-card-description">{project.description}</p>}
         {project.facts && index < 2 && <ul className="projects-card-facts">{project.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>}
-        <ProjectLink project={project}>{project.cta} <ArrowUpRight aria-hidden="true" size={18} strokeWidth={2.2} /></ProjectLink>
+          {project.url && <ProjectLink project={project}>{project.cta} <ArrowUpRight aria-hidden="true" size={18} strokeWidth={2.2} /></ProjectLink>}
       </div>
     </motion.article>
   );

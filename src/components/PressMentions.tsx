@@ -17,7 +17,6 @@ export function PressMentions({ variant }: { variant: PressMentionsVariant }) {
         <div className="press-mentions__intro">
           <h2 id={`press-mentions-title-${variant}`} className="press-mentions__heading">Parlano di noi</h2>
           <p>Il Festival ABBIAMO è stato raccontato prima e dopo la sua prima edizione.</p>
-          <a href={`${viteBaseUrl}abbiamo/`} className="press-mentions__project-link">Scopri ABBIAMO <span aria-hidden="true">↗</span></a>
         </div>
 
         <div className="press-mentions__list">

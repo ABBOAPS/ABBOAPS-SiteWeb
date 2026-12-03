@@ -13,21 +13,26 @@ const csvFiles = import.meta.glob("../content/csv/*.csv", {
   import: "default",
 }) as Record<string, string>;
 
-const projects = (projectData as Project[]).filter((project) => project.id !== "hero-air" && project.url);
+const projects = (projectData as Project[]).filter((project) => project.id !== "hero-air");
 
 function isUnderConstruction(project: Project): boolean {
-  return project.url?.startsWith("/") === true && project.id !== "abbiamo";
+  return !project.url;
 }
 
 function ProjectMenuItem({ project, onSelect }: { project: Project; onSelect?: () => void }) {
   const underConstruction = isUnderConstruction(project);
   const content = <><span className="flex min-w-0 flex-col"><strong className="truncate">{project.title}</strong><small>{underConstruction ? "Pagina in costruzione" : project.category}</small></span>{underConstruction && <Hammer aria-hidden="true" className="h-4 w-4 shrink-0" />}</>;
+  const className = `project-menu__item project-menu__item--${project.id}`;
 
-  if (project.url?.startsWith("http")) {
-    return <a href={project.url} target="_blank" rel="noopener noreferrer" onClick={onSelect} className="project-menu__item" title={underConstruction ? "Pagina ancora in costruzione" : `Apri ${project.title}`}>{content}</a>;
+  if (!project.url) {
+    return <div className={`${className} project-menu__item--disabled`} aria-disabled="true">{content}</div>;
   }
 
-  return <Link to={project.url || "/link"} onClick={onSelect} className="project-menu__item" title={underConstruction ? "Pagina ancora in costruzione" : `Apri ${project.title}`}>{content}</Link>;
+  if (project.url?.startsWith("http")) {
+    return <a href={project.url} target="_blank" rel="noopener noreferrer" onClick={onSelect} className={className} title={`Apri ${project.title}`}>{content}</a>;
+  }
+
+  return <Link to={project.url} onClick={onSelect} className={className} title={underConstruction ? "Pagina ancora in costruzione" : `Apri ${project.title}`}>{content}</Link>;
 }
 
 export function Topbar() {
@@ -175,13 +180,13 @@ export function Topbar() {
                 {isLandingPage ? (
                   <a href="https://digital-heroes.me" className="flex">
                     <div className="clay-nav h-12 px-5 flex items-center justify-center hover:opacity-80 transition-opacity">
-                      <img src={(siteConfig as any).logo_horizontal || "https://img.icons8.com/ios-filled/50/e65100/home.png"} alt="ABBO APS" width="128" height="28" className="h-7 w-32 object-contain drop-shadow-[0_1.5px_3px_rgba(74,28,13,0.15)]" />
+                      <img src={(siteConfig as any).logo_horizontal} alt="ABBO APS" width="128" height="28" className="h-7 w-32 object-contain drop-shadow-[0_1.5px_3px_rgba(74,28,13,0.15)]" />
                     </div>
                   </a>
                 ) : (
                   <Link to="/" onClick={handleLogoClick} className="flex">
                     <div className="clay-nav h-12 px-5 flex items-center justify-center hover:opacity-80 transition-opacity">
-                      <img src={(siteConfig as any).logo_horizontal || "https://img.icons8.com/ios-filled/50/e65100/home.png"} alt="ABBO APS" width="128" height="28" className="h-7 w-32 object-contain drop-shadow-[0_1.5px_3px_rgba(74,28,13,0.15)]" />
+                      <img src={(siteConfig as any).logo_horizontal} alt="ABBO APS" width="128" height="28" className="h-7 w-32 object-contain drop-shadow-[0_1.5px_3px_rgba(74,28,13,0.15)]" />
                     </div>
                   </Link>
                 )}
@@ -191,9 +196,9 @@ export function Topbar() {
         </div>
 
         {/* Center: Main Bar (Desktop) */}
-        <div className="hidden md:flex flex-1 justify-center pointer-events-auto">
+        <div className="topbar-desktop-center hidden md:flex pointer-events-auto">
           <div className="clay-nav h-12 px-8 flex items-center justify-center">
-            <nav className="flex items-center space-x-6 md:space-x-8 text-[11px] md:text-xs uppercase tracking-widest font-bold text-[#4a1c0d]/60">
+            <nav className="topbar-desktop-nav flex items-center space-x-6 md:space-x-8 text-[11px] md:text-xs uppercase tracking-widest font-bold text-[#4a1c0d]/60">
               {isLandingPage ? (
                 <a href="https://digital-heroes.me/chisiamo" className="hover:text-[#e65100] transition-colors flex items-center h-12">
                   {siteConfig.navigation.chi_siamo}
@@ -279,7 +284,7 @@ export function Topbar() {
         {/* Right Hand Side: Socials Chip & Hamburger Menu */}
         <div className="flex-1 flex justify-end pointer-events-auto">
           {/* Desktop Socials */}
-          <div className="hidden md:flex clay-nav h-12 px-3 items-center justify-center text-[#4a1c0d]/60 shadow-xl">
+          <div className="topbar-socials hidden md:flex clay-nav h-12 px-3 items-center justify-center text-[#4a1c0d]/60 shadow-xl">
             <SocialLinks variant="header" />
           </div>
 

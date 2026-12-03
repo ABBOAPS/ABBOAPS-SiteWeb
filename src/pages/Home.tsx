@@ -44,7 +44,11 @@ function ProjectLink({ project, children }: { project: Project; children: React.
     );
   }
 
-  return <Link to={project.url || "/link"} className="home-project-card__link">{children}</Link>;
+  if (project.url) {
+    return <Link to={project.url} className="home-project-card__link">{children}</Link>;
+  }
+
+  return <div className="home-project-card__link" aria-disabled="true">{children}</div>;
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -67,11 +71,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           />
         </div>
         <div className="home-project-card__body">
-          {project.icon && <img src={asset(project.icon)} alt="" width="400" height="260" className="home-project-card__logo" loading="lazy" />}
+          {project.icon && (
+            <div className="home-project-card__logo-frame" aria-hidden="true">
+              <img src={asset(project.icon)} alt="" width="400" height="260" className="home-project-card__logo" loading="lazy" />
+            </div>
+          )}
           <h3>{project.title}</h3>
-          <span className="home-project-card__meta">{project.category} <span aria-hidden="true">·</span> {project.status}</span>
           <p>{copy}</p>
-          <span className="home-text-link">{project.cta || "Scopri il progetto"} <ArrowUpRight size={17} aria-hidden="true" /></span>
+          {project.url && <span className="home-text-link">{project.cta || "Scopri il progetto"} <ArrowUpRight size={17} aria-hidden="true" /></span>}
         </div>
       </ProjectLink>
     </article>
@@ -226,7 +233,6 @@ export function Home() {
                 <h2 id="projects-title" className="home-title home-title--small">I nostri progetti</h2>
                 <p className="home-section-lede">Idee concrete, costruite con le persone del territorio.</p>
               </div>
-              <Link to="/link" className="home-text-link">Vedi tutti <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
             <ProjectCarousel projects={homeProjects} />
           </div>
@@ -254,8 +260,8 @@ export function Home() {
           <div className="home-shell">
             <div className="home-support">
               <div className="home-support__copy">
-                <h2 id="support-title">Destina il tuo 5×1000 ad ABBO APS</h2>
-                <p>Il tuo gesto sostiene laboratori, attività e momenti di aggregazione per i giovani.</p>
+                <h2 id="support-title">Sostieni ciò che facciamo.</h2>
+                <p>Destina il tuo 5×1000 ad ABBO APS: sostieni laboratori, attività e momenti di aggregazione per i giovani.</p>
                 <div className="home-support__links">
                   <a href={organization.paypalUrl} target="_blank" rel="noopener noreferrer" className="home-button home-button--light">Dona con PayPal <ArrowUpRight size={18} aria-hidden="true" /></a>
                   <Link to="/sostienici" className="home-text-link home-text-link--light">Altri modi per sostenere ABBO <ArrowUpRight size={17} aria-hidden="true" /></Link>
