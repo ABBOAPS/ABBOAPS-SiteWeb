@@ -54,18 +54,6 @@
     "status": "In sviluppo"
   },
   {
-    "id": "digital-rivers",
-    "title": "Digital Rivers",
-    "is_video": false,
-    "bg_src": "/media/home/action-talk.webp",
-    "thumbnail": "/media/home/action-talk.webp",
-    "cta": "Visita il sito",
-    "url": "https://www.digitalrivers.it/",
-    "description": "Un progetto esterno dedicato alla tecnologia e all'innovazione.",
-    "category": "Tecnologia",
-    "status": "Online"
-  },
-  {
     "id": "abbo-app",
     "title": "ABBO UP",
     "is_video": false,

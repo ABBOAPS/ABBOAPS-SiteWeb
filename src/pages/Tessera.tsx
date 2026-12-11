@@ -1,6 +1,7 @@
-import { useEffect, useState, useRef } from "react";
+import { type ReactNode, useEffect, useState, useRef } from "react";
 import { SEO } from "../components/SEO";
 import { motion, useReducedMotion } from "motion/react";
+import { Link } from "react-router-dom";
 import { 
   Check, X, AlertTriangle, WifiOff, Copy, ArrowUpRight
 } from "lucide-react";
@@ -164,6 +165,45 @@ function normalizeVerificationResponse(data: unknown): MembershipData {
   }
 
   return { result: 'unavailable' };
+}
+
+const tesseraProjectLinkClassName = "group flex min-h-24 min-w-[88%] snap-start items-center gap-4 overflow-hidden rounded-[1.5rem] border border-white/80 bg-[#fffcf5] p-3 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100] sm:min-w-[48%]";
+
+function tesseraPublicAsset(path: string): string {
+  if (!path.startsWith("/")) return path;
+  return `${import.meta.env.BASE_URL}${path.slice(1)}`;
+}
+
+function TesseraProjectLink({ project, children }: { project: Project; children: ReactNode }) {
+  if (!project.url) {
+    return (
+      <div
+        aria-disabled="true"
+        className={`${tesseraProjectLinkClassName} cursor-default opacity-80 shadow-sm`}
+      >
+        {children}
+      </div>
+    );
+  }
+
+  if (project.url.startsWith("/")) {
+    return (
+      <Link to={project.url} className={tesseraProjectLinkClassName}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={project.url}
+      target={project.url.startsWith("http") ? "_blank" : undefined}
+      rel={project.url.startsWith("http") ? "noopener noreferrer" : undefined}
+      className={tesseraProjectLinkClassName}
+    >
+      {children}
+    </a>
+  );
 }
 
 export function Tessera() {
@@ -331,6 +371,7 @@ export function Tessera() {
   const currentProjects = (projectData as Project[]).filter((project) => project.id !== "hero-air");
   const baseUrl = import.meta.env.BASE_URL;
   const cardSerialCode = apiData?.card?.code || apiData?.card?.displayCode;
+  const membershipRequestHref = `mailto:${tesseraConfig.legalPlaceholders.email}?subject=${encodeURIComponent("Richiesta di adesione ad ABBO APS")}`;
 
   return (
     <div className="tessera-page relative z-20 w-full min-h-screen pt-[calc(3.5rem+env(safe-area-inset-top,0px))] sm:pt-20 px-3 sm:px-6 flex flex-col items-center pb-24 text-[#4a1c0d]">
@@ -439,26 +480,30 @@ export function Tessera() {
               Resta in contatto
             </span>
             <SocialLinks variant="tessera" className="tessera-social-row" />
-            <nav className="grid grid-cols-3 gap-2" aria-label="Link utili ABBO APS">
-              <a
-                href="https://www.abboaps.org"
-                target="_blank"
-                rel="noopener noreferrer"
+            <nav className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Link utili ABBO APS">
+              <Link
+                to="/"
                 className="flex min-h-11 items-center justify-center rounded-xl border border-[#4a1c0d]/10 bg-[#fffcf5]/75 px-2 text-xs font-extrabold text-[#4a1c0d] shadow-sm transition hover:-translate-y-0.5 hover:border-[#e65100]/35 hover:text-[#e65100] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
               >
                 Sito
-              </a>
-              <a
-                href={baseUrl + "notizie"}
+              </Link>
+              <Link
+                to="/notizie"
                 className="flex min-h-11 items-center justify-center rounded-xl border border-[#4a1c0d]/10 bg-[#fffcf5]/75 px-2 text-xs font-extrabold text-[#4a1c0d] shadow-sm transition hover:-translate-y-0.5 hover:border-[#e65100]/35 hover:text-[#e65100] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
               >
                 Notizie
-              </a>
-              <a
-                href={baseUrl + "contatti"}
+              </Link>
+              <Link
+                to="/contatti"
                 className="flex min-h-11 items-center justify-center rounded-xl border border-[#4a1c0d]/10 bg-[#fffcf5]/75 px-2 text-xs font-extrabold text-[#4a1c0d] shadow-sm transition hover:-translate-y-0.5 hover:border-[#e65100]/35 hover:text-[#e65100] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
               >
-                Contatti
+                {t.contactUs}
+              </Link>
+              <a
+                href={membershipRequestHref}
+                className="flex min-h-11 items-center justify-center rounded-xl bg-[#e65100] px-2 text-center text-xs font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#c74600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
+              >
+                {t.becomeMember}
               </a>
             </nav>
           </div>
@@ -480,13 +525,25 @@ export function Tessera() {
                 <p className="text-sm leading-relaxed text-[#4a1c0d]/70">
                   {latestArticle.descrizione || latestArticle.estratto}
                 </p>
-                <a
-                  href={/^https?:/.test(latestArticle.id) ? latestArticle.id : baseUrl + "news/" + latestArticle.id}
-                  className="inline-flex min-h-11 items-center justify-between border-t border-[#4a1c0d]/10 pt-3 text-sm font-extrabold text-[#e65100] transition hover:text-[#4a1c0d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
-                >
-                  <span>Leggi l’articolo</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                {/^(https?:)/.test(latestArticle.id) ? (
+                  <a
+                    href={latestArticle.id}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-between border-t border-[#4a1c0d]/10 pt-3 text-sm font-extrabold text-[#e65100] transition hover:text-[#4a1c0d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
+                  >
+                    <span>Leggi l’articolo</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <Link
+                    to={`/news/${latestArticle.id}`}
+                    className="inline-flex min-h-11 items-center justify-between border-t border-[#4a1c0d]/10 pt-3 text-sm font-extrabold text-[#e65100] transition hover:text-[#4a1c0d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
+                  >
+                    <span>Leggi l’articolo</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </article>
           )}
@@ -502,16 +559,10 @@ export function Tessera() {
             </div>
             <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {currentProjects.map((project) => (
-                <a
-                  key={project.id}
-                  href={project.url?.startsWith("/") ? baseUrl + project.url.slice(1) : project.url || baseUrl + "progetti"}
-                  target={project.url?.startsWith("http") ? "_blank" : undefined}
-                  rel={project.url?.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex min-h-24 min-w-[88%] snap-start items-center gap-4 overflow-hidden rounded-[1.5rem] sm:min-w-[48%] border border-white/80 bg-[#fffcf5] p-3 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
-                >
+                <TesseraProjectLink key={project.id} project={project}>
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#4a1c0d]/[0.06] p-2">
                     {project.icon ? (
-                      <img src={project.icon} alt="" className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105" />
+                      <img src={tesseraPublicAsset(project.icon)} alt="" className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105" />
                     ) : (
                       <span className="text-center text-xs font-extrabold text-[#4a1c0d]">{project.title}</span>
                     )}
@@ -520,8 +571,8 @@ export function Tessera() {
                     <h3 className="font-extrabold text-[#4a1c0d]">{project.title}</h3>
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#4a1c0d]/65">{project.description}</p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#e65100] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                </a>
+                  {project.url && <ArrowUpRight className="h-4 w-4 shrink-0 text-[#e65100] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />}
+                </TesseraProjectLink>
               ))}
             </div>
           </section>
@@ -606,12 +657,12 @@ export function Tessera() {
             >
               Dona con PayPal
             </a>
-            <a
-              href={baseUrl + "sostienici"}
+            <Link
+              to="/sostienici"
               className="flex min-h-11 items-center justify-center rounded-xl border border-[#e65100]/25 px-3 text-xs font-extrabold text-[#e65100] transition hover:bg-[#e65100]/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e65100]"
             >
               Altri modi
-            </a>
+            </Link>
           </div>
         </motion.section>
 

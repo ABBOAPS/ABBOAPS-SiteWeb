@@ -1050,10 +1050,10 @@ body {
 }
 
 .home-project-card--abbiamo {
-  --project-paper: #4a1c0d;
-  --project-ink: #fffaf0;
-  --project-accent: #ffc169;
-  --project-media: #e65100;
+  --project-paper: #fff0e2;
+  --project-ink: #651d18;
+  --project-accent: #e63033;
+  --project-media: #e63033;
 }
 
 .home-project-card--microduck-italia {
@@ -1105,6 +1105,15 @@ body {
   border-top: 0.35rem solid #d01d2a;
 }
 
+.home-project-card--digital-heroes .home-project-card__logo {
+  transform: scale(1.3);
+  transform-origin: left center;
+}
+
+.home-project-card--abbiamo .home-project-card__logo {
+  filter: none;
+}
+
 /* Stable desktop geometry: the navigation stays centered even when the side controls change width. */
 .topbar-desktop-center {
   position: absolute;
@@ -1124,8 +1133,8 @@ body {
 .project-menu__item:hover,
 .project-menu__item:focus-visible { background: var(--menu-hover-bg); color: var(--menu-hover-ink); }
 .project-menu__item--digital-heroes { --menu-hover-bg: #f0e7f7; --menu-hover-ink: #7b43a2; }
-.project-menu__item--abbo-community,
-.project-menu__item--abbiamo { --menu-hover-bg: #f4ead9; --menu-hover-ink: var(--home-accent); }
+.project-menu__item--abbo-community { --menu-hover-bg: #f4ead9; --menu-hover-ink: var(--home-accent); }
+.project-menu__item--abbiamo { --menu-hover-bg: #fff0e2; --menu-hover-ink: #e63033; }
 .project-menu__item--microduck-italia { --menu-hover-bg: #eef4ed; --menu-hover-ink: #d01d2a; }
 
 .home-project-card__body h3 { color: var(--project-ink); }
