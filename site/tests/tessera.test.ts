@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { readAndRemoveCardToken, isValidTokenShape } from '../src/tessera/token-parser';
 import { validateApiResponse, verifyMembershipToken } from '../src/tessera/api-client';
-import { isValidLinkUrl } from '../src/tessera/link-tree';
-import { formatItalianDate } from '../src/tessera/render';
+import { getDefaultFallbackLinks, isValidLinkUrl } from '../src/tessera/link-tree';
+import { createMembershipRequestMailto, formatItalianDate } from '../src/tessera/render';
 
 describe('Tessera Token Parser', () => {
   it('dovrebbe estrarre un bearer token opaco valido dal frammento URL', () => {
@@ -209,6 +209,14 @@ describe('Sicurezza Link Tree Galleria', () => {
     expect(isValidLinkUrl('data:text/html,hack')).toBe(false);
     expect(isValidLinkUrl('file:///etc/passwd')).toBe(false);
   });
+
+  it('mantiene il pulsante Contattaci utilizzabile anche senza il JSON remoto', () => {
+    const contactLink = getDefaultFallbackLinks().find((link) => link.id === 'email');
+
+    expect(contactLink?.title).toBe('Contattaci');
+    expect(contactLink?.url).toBe('https://www.abboaps.org/contatti');
+    expect(isValidLinkUrl(contactLink?.url ?? '')).toBe(true);
+  });
 });
 
 describe('Formatting Date Italiane', () => {
@@ -217,6 +225,17 @@ describe('Formatting Date Italiane', () => {
     expect(formatItalianDate('2026-01-01')).toBe('1 gennaio 2026');
     expect(formatItalianDate('data-non-valida')).toBe('data-non-valida');
     expect(formatItalianDate(undefined)).toBeNull();
+  });
+});
+
+describe('Richiesta di adesione', () => {
+  it('precompila una mail con oggetto e istruzioni per diventare socio', () => {
+    const mailto = createMembershipRequestMailto();
+
+    expect(mailto.startsWith('mailto:info@abboaps.org?')).toBe(true);
+    expect(decodeURIComponent(mailto)).toContain('subject=Richiesta socio ABBO');
+    expect(decodeURIComponent(mailto)).toContain('Vorrei diventare socio/a perché:');
+    expect(decodeURIComponent(mailto)).toContain('Potete ricontattarmi a:');
   });
 });
 

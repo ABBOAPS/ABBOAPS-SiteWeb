@@ -6,7 +6,7 @@
 .projects-intro h1 { margin:0; font-size:clamp(3.2rem,9vw,7rem); letter-spacing:-.08em; line-height:.86; }
 .projects-intro > p:last-child { margin:0; max-width:25rem; color:var(--projects-muted); font-size:1.08rem; line-height:1.5; }
 .projects-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; }
-.projects-card { --card-ink:var(--projects-ink); --card-paper:var(--projects-surface); --card-accent:var(--projects-orange); background:var(--card-paper); color:var(--card-ink); display:grid; grid-column:span 4; grid-template-rows:clamp(10rem,15vw,13rem) 1fr; min-width:0; overflow:hidden; border-radius:1.15rem; transition:transform .24s ease; }
+.projects-card { --card-ink:var(--projects-ink); --card-muted:var(--projects-muted); --card-paper:var(--projects-surface); --card-accent:var(--projects-orange); background:var(--card-paper); color:var(--card-ink); display:grid; grid-column:span 4; grid-template-rows:clamp(10rem,15vw,13rem) 1fr; min-width:0; overflow:hidden; border-radius:1.15rem; transition:transform .24s ease; }
 .projects-card--lead { grid-column:1 / -1; grid-template-columns:minmax(0,1.35fr) minmax(18rem,.65fr); grid-template-rows:1fr; min-height:20rem; }
 .projects-card:hover { transform:translateY(-4px); }
 .projects-card-visual { position:relative; display:block; min-height:0; overflow:hidden; background:var(--card-accent); }
@@ -19,30 +19,31 @@
 .projects-card-meta { margin:.5rem 0 0; color:var(--card-accent); font-size:.85rem; font-weight:800; line-height:1.3; }
 .projects-card-meta span { padding-inline:.25rem; color:currentColor; }
 .projects-card h2 { margin:0; color:var(--card-ink); font-size:clamp(1.35rem,2.4vw,2.15rem); letter-spacing:-.055em; line-height:.98; overflow-wrap:anywhere; }
-.projects-card-description { margin:.9rem 0 0; color:color-mix(in srgb,var(--card-ink) 76%,transparent); font-size:.96rem; line-height:1.48; }
+.projects-card-description { margin:.9rem 0 0; color:var(--card-muted); font-size:.96rem; line-height:1.48; }
 .projects-card--compact .projects-card-description { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
-.projects-card-facts { display:flex; flex-wrap:wrap; gap:.25rem .8rem; margin:.95rem 0 0; padding:0; list-style:none; color:color-mix(in srgb,var(--card-ink) 70%,transparent); font-size:.85rem; font-weight:750; line-height:1.35; }
+.projects-card-facts { display:flex; flex-wrap:wrap; gap:.25rem .8rem; margin:.95rem 0 0; padding:0; list-style:none; color:var(--card-muted); font-size:.85rem; font-weight:750; line-height:1.35; }
 .projects-card-facts li + li::before { content:"/"; margin-right:.8rem; color:var(--card-accent); }
 .projects-card-link { display:inline-flex; align-items:center; gap:.35rem; min-height:2.75rem; margin-top:auto; padding-top:1.15rem; color:var(--card-accent); font-size:.85rem; font-weight:850; text-decoration:none; text-transform:uppercase; }
 .projects-card-link:hover svg { transform:translate(2px,-2px); }
 .projects-card-link svg { transition:transform .2s ease; }
 .projects-card:focus-within,.projects-socials a:focus-visible,.projects-actions a:focus-visible,.projects-contact:focus-visible,.projects-logo:focus-visible { outline:3px solid var(--projects-orange); outline-offset:4px; }
 
-.projects-card--digital-heroes { --card-paper:#f0e7f7; --card-ink:#32134d; --card-accent:#7b43a2; }
-.projects-card--digital-heroes .projects-card-visual { background:var(--projects-purple); }
-.projects-card--digital-heroes .projects-card-mark { max-height:7rem; filter:brightness(0) invert(1); }
-.projects-card--abbo-community { --card-paper:#4a1c0d; --card-ink:#fffaf0; --card-accent:#ffc169; }
-.projects-card--abbo-community .projects-card-visual { background:var(--card-accent); }
+.projects-card--digital-heroes { --card-paper:#f0e7f7; --card-ink:#32134d; --card-muted:#674e7d; --card-accent:#7b43a2; }
+.projects-card--digital-heroes .projects-card-visual { background:#f0e7f7; }
+.projects-card--digital-heroes .projects-card-visual > img:first-child { opacity:.24; filter:grayscale(1); }
+.projects-card--digital-heroes .projects-card-mark { max-height:7rem; filter:none; }
+.projects-card--abbo-community { --card-paper:#101a36; --card-ink:#f4f7ff; --card-muted:#bbc8e8; --card-accent:#75c9ff; }
+.projects-card--abbo-community .projects-card-visual { background:var(--card-paper); }
 .projects-card--abbo-community .projects-card-mark { max-height:4rem; }
-.projects-card--abbiamo { --card-paper:#4a1c0d; --card-ink:#fffaf0; --card-accent:#ffc169; }
-.projects-card--abbiamo .projects-card-visual { background:var(--card-accent); }
+.projects-card--abbiamo { --card-paper:#8c3528; --card-ink:#fff7e9; --card-muted:#f5d6c6; --card-accent:#ffd078; }
+.projects-card--abbiamo .projects-card-visual { background:var(--card-paper); }
 .projects-card--abbiamo .projects-card-mark { max-height:6.5rem; filter:brightness(0) invert(1); }
-.projects-card--microduck-italia { --card-paper:#f5f7f4; --card-ink:#1b131f; --card-accent:#3e0260; }
-.projects-card--microduck-italia .projects-card-visual { background:#f0ebee; border-bottom:.35rem solid #d01d2a; }
+.projects-card--microduck-italia { --card-paper:#e1f3e8; --card-ink:#102e25; --card-muted:#395c4f; --card-accent:#006744; }
+.projects-card--microduck-italia .projects-card-visual { background:var(--card-paper); border-bottom:.35rem solid var(--card-accent); }
 .projects-card--microduck-italia .projects-card-visual > img:first-child { opacity:.3; filter:grayscale(1); }
 .projects-card--microduck-italia .projects-card-mark { max-height:8.5rem; max-width:48%; }
-.projects-card--microduck-italia .projects-card-meta { color:#008d45; }
-.projects-card--microduck-italia .projects-card-link { color:#d01d2a; }
+.projects-card--microduck-italia .projects-card-meta { color:var(--card-accent); }
+.projects-card--microduck-italia .projects-card-link { color:var(--card-accent); }
 .projects-card--abbo-app { --card-paper:#fff3e7; --card-ink:#4a1c0d; --card-accent:#9c3600; }
 .projects-card--spazio-giovani { --card-paper:#fff0df; --card-ink:#4a1c0d; --card-accent:#b4491c; }
 .projects-card--scrittura-creativa { --card-paper:#f0dfcc; --card-ink:#2e1711; --card-accent:#7d3e27; }

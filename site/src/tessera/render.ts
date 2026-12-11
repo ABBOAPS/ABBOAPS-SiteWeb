@@ -42,6 +42,25 @@ export function formatItalianDate(isoDateStr?: string): string | null {
   return `${day} ${mesi[monthIndex]} ${year}`;
 }
 
+export function createMembershipRequestMailto(): string {
+  const subject = 'Richiesta socio ABBO';
+  const body = [
+    'Ciao ABBO APS,',
+    '',
+    'mi presento: [nome e cognome].',
+    'Vorrei diventare socio/a perché:',
+    '[racconta brevemente perché vuoi partecipare]',
+    '',
+    'Potete ricontattarmi a:',
+    '[email o numero di telefono]',
+    '',
+    'Grazie,',
+    '[nome]',
+  ].join('\n');
+
+  return `mailto:info@abboaps.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function renderTesseraUi(options: RenderOptions): void {
   const { container, state, apiData, links = [], logoPath = '/assets/logo_abbo_nero.svg' } = options;
 
@@ -282,6 +301,28 @@ export function renderTesseraUi(options: RenderOptions): void {
   mainCard.appendChild(contentArea);
   pageWrapper.appendChild(liveRegion);
   pageWrapper.appendChild(mainCard);
+
+  const membershipCta = document.createElement('section');
+  membershipCta.className = 'tessera-membership-cta';
+  membershipCta.setAttribute('aria-labelledby', 'tessera-membership-title');
+
+  const membershipTitle = document.createElement('h2');
+  membershipTitle.id = 'tessera-membership-title';
+  membershipTitle.className = 'tessera-membership-title';
+  membershipTitle.textContent = 'Diventa un Socio ABBO';
+  membershipCta.appendChild(membershipTitle);
+
+  const membershipText = document.createElement('p');
+  membershipText.className = 'tessera-membership-text';
+  membershipText.textContent = 'Presentati, raccontaci perché vuoi partecipare e lasciaci un recapito per ricontattarti.';
+  membershipCta.appendChild(membershipText);
+
+  const membershipLink = document.createElement('a');
+  membershipLink.className = 'tessera-membership-button';
+  membershipLink.href = createMembershipRequestMailto();
+  membershipLink.textContent = 'Scrivi ad ABBO APS';
+  membershipCta.appendChild(membershipLink);
+  pageWrapper.appendChild(membershipCta);
 
   // Galleria Link Tree Claymorphism
   if (links && links.length > 0) {

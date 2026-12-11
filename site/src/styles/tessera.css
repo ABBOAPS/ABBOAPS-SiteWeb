@@ -270,6 +270,57 @@ body {
   border-top: 1px solid rgba(74, 28, 13, 0.1);
 }
 
+.tessera-membership-cta {
+  width: 100%;
+  padding: 1.35rem 1.25rem 1.25rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, #fffaf1 0%, #fff1df 100%);
+  border: var(--clay-border);
+  box-shadow: var(--clay-shadow-main);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.tessera-membership-title {
+  margin: 0;
+  color: var(--abbo-text-dark);
+  font-size: 1.2rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.tessera-membership-text {
+  max-width: 32rem;
+  margin: 0.45rem auto 1rem;
+  color: var(--abbo-text-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.tessera-membership-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.15rem;
+  border-radius: 1rem;
+  background: var(--abbo-orange);
+  box-shadow: 4px 4px 10px rgba(230, 81, 0, 0.2), inset 2px 2px 4px rgba(255, 255, 255, 0.35), inset -2px -2px 4px rgba(122, 39, 0, 0.2);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.tessera-membership-button:hover,
+.tessera-membership-button:focus-visible {
+  background: var(--abbo-orange-hover);
+  box-shadow: 6px 6px 14px rgba(230, 81, 0, 0.24), inset 2px 2px 4px rgba(255, 255, 255, 0.4), inset -2px -2px 4px rgba(122, 39, 0, 0.2);
+  transform: translateY(-2px);
+  outline: none;
+}
+
 .tessera-desc-text {
   font-size: 0.95rem;
   color: var(--abbo-text-muted);
@@ -485,5 +536,9 @@ body {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+  }
+
+  .tessera-membership-button {
+    transition: none !important;
   }
 }

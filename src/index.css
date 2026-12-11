@@ -1026,6 +1026,7 @@ body {
 .home-project-card--compact {
   --project-paper: #fffdf8;
   --project-ink: #32170f;
+  --project-muted: #674e7d;
   --project-accent: #e65100;
   --project-media: #e7d7c4;
   border: 0;
@@ -1038,29 +1039,33 @@ body {
 .home-project-card--digital-heroes {
   --project-paper: #f0e7f7;
   --project-ink: #32134d;
+  --project-muted: #674e7d;
   --project-accent: #7b43a2;
-  --project-media: #542d72;
+  --project-media: #f0e7f7;
 }
 
 .home-project-card--abbo-community {
-  --project-paper: #4a1c0d;
-  --project-ink: #fffaf0;
-  --project-accent: #ffc169;
-  --project-media: #e65100;
+  --project-paper: #101a36;
+  --project-ink: #f4f7ff;
+  --project-muted: #bbc8e8;
+  --project-accent: #75c9ff;
+  --project-media: #101a36;
 }
 
 .home-project-card--abbiamo {
-  --project-paper: #4a1c0d;
-  --project-ink: #fffaf0;
-  --project-accent: #ffc169;
-  --project-media: #e65100;
+  --project-paper: #8c3528;
+  --project-ink: #fff7e9;
+  --project-muted: #f5d6c6;
+  --project-accent: #ffd078;
+  --project-media: #8c3528;
 }
 
 .home-project-card--microduck-italia {
-  --project-paper: #f5f7f4;
-  --project-ink: #1b131f;
-  --project-accent: #3e0260;
-  --project-media: #f0ebee;
+  --project-paper: #e1f3e8;
+  --project-ink: #102e25;
+  --project-muted: #395c4f;
+  --project-accent: #006744;
+  --project-media: #e1f3e8;
 }
 
 .home-project-card:hover {
@@ -1086,7 +1091,7 @@ body {
 }
 
 .home-project-card__body p {
-  color: color-mix(in srgb, var(--project-ink) 72%, transparent);
+  color: var(--project-muted);
 }
 
 .home-project-card .home-text-link {
