@@ -228,8 +228,8 @@ export function Natale() {
         <div className="natale-support__layout">
           <div className="natale-support__intro">
             <HeartHandshake size={32} aria-hidden="true" />
-            <h2 id="natale-support-title">A Natale, dai spazio a qualcosa che resta.</h2>
-            <p>Il tuo gesto sostiene laboratori, attività e momenti di aggregazione per ragazze e ragazzi.</p>
+            <h2 id="natale-support-title">A Natale, investiamo nel futuro.</h2>
+            <p>Insieme possiamo creare un futuro migliore per le prossime generazioni. Il ricavato verrà investito nei laboratori, nelle attività e nei momenti di aggregazione per ragazze e ragazzi.</p>
           </div>
 
           <div className="natale-support__cards">

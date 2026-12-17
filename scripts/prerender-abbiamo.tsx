@@ -91,8 +91,8 @@ const nataleStaticContent = `
       <article><h3>ABBO APS</h3><p>Creiamo i momenti a cui vorresti tornare.</p><a href="mailto:info@abboaps.org?subject=Richiesta%20di%20volontariato%20ABBO%20APS">Diventa un Volontario</a></article>
     </section>
     <section id="5x1000" aria-labelledby="natale-support-title">
-      <h2 id="natale-support-title">A Natale, dai spazio a qualcosa che resta.</h2>
-      <p>Il tuo gesto sostiene laboratori, attività e momenti di aggregazione per ragazze e ragazzi.</p>
+      <h2 id="natale-support-title">A Natale, investiamo nel futuro.</h2>
+      <p>Insieme possiamo creare un futuro migliore per le prossime generazioni. Il ricavato verrà investito nei laboratori, nelle attività e nei momenti di aggregazione per ragazze e ragazzi.</p>
       <article><h3>5×1000</h3><p>Scegli ABBO. Codice fiscale: 94070530152</p><a href="#5x1000">Lascia il tuo segno</a></article>
       <article><h3>Sostieni i prossimi momenti</h3><p>Una donazione per continuare a creare attività e comunità.</p><a href="https://paypal.me/abboaps">Dona su PayPal</a></article>
       <nav aria-label="Social ABBO APS"><a href="https://www.instagram.com/abboaps/">Instagram</a><a href="https://www.linkedin.com/company/abboaps/">LinkedIn</a><a href="https://www.tiktok.com/@abbo.aps">TikTok</a><a href="https://discord.gg/HDuD3tCvus">Discord</a></nav>
