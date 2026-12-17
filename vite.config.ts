@@ -23,6 +23,8 @@ export default defineConfig(() => {
                 req.url = '/site/index.html';
               } else if (urlPath === '/abbiamo' || urlPath === '/abbiamo/') {
                 req.url = '/index.html';
+              } else if (urlPath === '/natale' || urlPath === '/natale/') {
+                req.url = '/index.html';
               }
             }
             next();

@@ -29,6 +29,7 @@ const LimitedVerificationRoute = lazy(() => import("./pages/LimitedVerification"
 const LimitedDemo = lazy(() => import("./pages/LimitedDemo").then(({ LimitedDemo }) => ({ default: LimitedDemo })));
 const Abbiamo = lazy(() => import("./pages/Abbiamo").then(({ Abbiamo }) => ({ default: Abbiamo })));
 const Projects = lazy(() => import("./pages/Projects").then(({ Projects }) => ({ default: Projects })));
+const Natale = lazy(() => import("./pages/Natale").then(({ Natale }) => ({ default: Natale })));
 const ConsapevolezzaDocenti = lazy(() => import("./pages/landing/ConsapevolezzaDocenti"));
 const ConsapevolezzaIstituti = lazy(() => import("./pages/landing/ConsapevolezzaIstituti"));
 const ConsapevolezzaRagazzi = lazy(() => import("./pages/landing/ConsapevolezzaRagazzi"));
@@ -50,6 +51,7 @@ export default function App() {
   const isTesseraPage = location.pathname.startsWith("/tessera");
   const isLimitedVerificationPage = location.pathname === "/limited" || location.pathname.startsWith("/limited/");
   const isHubPage = location.pathname === "/link";
+  const isNatalePage = location.pathname === "/natale";
 
   const appStyle = isHubPage
     ? { backgroundColor: "#fff8ee", color: siteConfig.theme.text.primary }
@@ -61,7 +63,7 @@ export default function App() {
       style={appStyle}
     >
       {/* Primary Top Navigation */}
-      {!isTesseraPage && !isLimitedVerificationPage && !isHubPage && <Topbar />}
+      {!isTesseraPage && !isLimitedVerificationPage && !isHubPage && !isNatalePage && <Topbar />}
 
       <main className="flex-1 relative z-10">
         <Suspense fallback={<div className="app-loading" role="status">Caricamento pagina…</div>}>
@@ -92,6 +94,7 @@ export default function App() {
           <Route path="/limited/:token" element={<LimitedVerificationRoute />} />
           <Route path="/abbiamo" element={<Abbiamo />} />
           <Route path="/link" element={<Projects />} />
+          <Route path="/natale" element={<Natale />} />
           <Route path="/docs/*" element={<Docs />} />
           
           {/* Landing Pages */}
@@ -110,7 +113,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      {!isTesseraPage && !isLimitedVerificationPage && !isHubPage && <Footer />}
+      {!isTesseraPage && !isLimitedVerificationPage && !isHubPage && !isNatalePage && <Footer />}
     </div>
   );
 }
