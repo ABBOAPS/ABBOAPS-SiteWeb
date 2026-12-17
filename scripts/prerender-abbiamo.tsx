@@ -79,7 +79,7 @@ const dataNews = await loadNews();
 
 const nataleTitle = "Natale da ABBO APS | ABBO APS";
 const nataleDescription = "Scopri il Natale di ABBO APS: laboratori Digital Heroes, giochi da tavolo e occasioni per diventare volontario.";
-const nataleUrl = `${SITE_URL}/natale`;
+const nataleUrl = `${SITE_URL}/#/natale`;
 const nataleImage = `${SITE_URL}/media/digital-heroes-hero.webp`;
 const nataleStaticContent = `
   <main class="natale-page" aria-labelledby="natale-title">

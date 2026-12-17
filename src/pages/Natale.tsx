@@ -51,10 +51,10 @@ const slides = [
 const nataleSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://abboaps.org/natale",
+  "@id": "https://abboaps.org/#/natale",
   name: "Natale da ABBO APS",
   description: "Una pagina speciale di Natale di ABBO APS: laboratori Digital Heroes, giochi da tavolo e volontariato.",
-  url: "https://abboaps.org/natale",
+  url: "https://abboaps.org/#/natale",
   inLanguage: "it-IT",
   isPartOf: { "@id": "https://abboaps.org/#website" },
   about: { "@id": "https://abboaps.org/#organization" },
@@ -66,7 +66,7 @@ const nataleSchema = {
       position: index + 1,
       name: slide.title,
       description: `${slide.age ? `${slide.age} — ` : ""}${slide.description}`,
-      url: slide.href.startsWith("http") ? slide.href : "https://abboaps.org/natale",
+      url: slide.href.startsWith("http") ? slide.href : "https://abboaps.org/#/natale",
     })),
   },
   publisher: {
@@ -157,7 +157,7 @@ export function Natale() {
         title="Natale da ABBO APS"
         description="Scopri il Natale di ABBO APS: laboratori Digital Heroes, giochi da tavolo e occasioni per diventare volontario."
         image={heroImage}
-        url="/natale"
+        url="/#/natale"
         jsonLd={nataleSchema}
       />
 

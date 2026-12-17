@@ -1,5 +1,7 @@
 # Ricerca SEO tecnica — Landing natalizia ABBO APS
 
+> **Decisione di prodotto successiva alla ricerca:** il sito ABBO APS usa il routing hash per le pagine pubbliche. L'URL condiviso della landing è quindi `https://abboaps.org/#/natale`. Il percorso diretto `/natale` resta solo un alias tecnico per il prerendering e la compatibilità SEO della pagina.
+
 **Data:** 17 dicembre 2026  
 **Ambito:** nuova route pubblica `/natale` in una SPA React/Vite, indicizzabile da Google e condivisibile sui social.  
 **Vincolo:** questa nota documenta requisiti e verifiche; non modifica il codice applicativo.
