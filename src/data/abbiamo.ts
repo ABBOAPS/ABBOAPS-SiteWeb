@@ -170,7 +170,7 @@ export const abbiamoData = {
     { name: "Associazione Genitori Bernareggio Villanova", logoSrc: participantLogos.genitoriBernareggioVillanova, logoWidth: 75, logoHeight: 100 },
     { name: "ABBO APS", logoSrc: publicAsset("logo_abbo_nero.svg"), logoWidth: 500, logoHeight: 167 },
     { name: "ABC Sport", logoSrc: abcSportLogo, logoWidth: 240, logoHeight: 193 },
-    { name: "Digital Heroes", category: "progetto ABBO APS", logoSrc: publicAsset("logo_dh_viola.svg"), logoWidth: 480, logoHeight: 322 },
+    { name: "Digital Heroes", category: "progetto ABBO APS", logoSrc: publicAsset("projects/digital-heroes-mark.svg"), logoWidth: 1000, logoHeight: 1000 },
     { name: "OltreGioco APS", logoSrc: participantLogos.oltreGioco, logoWidth: 100, logoHeight: 100 },
     { name: "Medici Senza Frontiere", logoSrc: participantLogos.mediciSenzaFrontiere, logoWidth: 100, logoHeight: 85 },
     { name: "RiCircolo", logoSrc: participantLogos.riCircolo, logoWidth: 899, logoHeight: 899 },

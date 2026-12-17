@@ -117,7 +117,7 @@ export function getDefaultFallbackLinks(): TesseraLinkItem[] {
       id: 'email',
       title: 'Contattaci',
       subtitle: 'Scrivi ad ABBO APS',
-      url: 'mailto:info@abboaps.org',
+      url: 'https://www.abboaps.org/contatti',
       icon: 'mail',
     },
     {
